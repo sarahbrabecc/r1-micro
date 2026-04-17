@@ -1,0 +1,49 @@
+model:
+  name: "sshleifer/tiny-gpt2"
+  dtype: "float32"
+  max_response_length: 32
+  trust_remote_code: false
+
+generation:
+  backend: "hf"
+
+training:
+  group_size: 2
+  kl_coeff: 0.01
+  clip_eps: 0.2
+  dr_grpo: false
+
+  learning_rate: 1.0e-5
+  batch_size: 1
+  max_steps: 2
+  warmup_steps: 0
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  weight_decay: 0.0
+
+  device: "cpu"
+  seed: 42
+  output_dir: "outputs/tiny_math_cpu_no_dr"
+
+rewards:
+  correctness_weight: 1.0
+  format_weight: 0.5
+  language_consistency_weight: 0.2
+
+data:
+  task: "math"
+  datasets:
+    - "openai/gsm8k"
+  max_prompt_length: 256
+  shuffle: true
+
+wandb:
+  enabled: false
+  project: "r1-micro"
+  name: "tiny-math-cpu-no-dr"
+  tags: ["tiny", "math", "cpu", "no-dr-grpo"]
+
+logging:
+  level: "INFO"
+  log_interval: 1
+  save_interval: 1

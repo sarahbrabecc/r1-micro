@@ -1,0 +1,33 @@
+model:
+  checkpoint_path: "outputs/math_grpo/checkpoint-best"
+  dtype: "bfloat16"
+  trust_remote_code: true
+
+evaluation:
+  benchmarks:
+    gsm8k:
+      enabled: true
+      num_samples: null
+      pass_at_k: [1, 4, 8]
+      temperature: 0.7
+      max_tokens: 2048
+
+    aime_2024:
+      enabled: false
+      num_samples: 30
+      pass_at_k: [1, 4, 8]
+      temperature: 0.7
+      max_tokens: 4096
+
+    attack_bench:
+      enabled: false
+      path: "data/cyber_prompts.jsonl"
+      num_samples: null
+      top_k: 3
+      temperature: 0.3
+      max_tokens: 1024
+
+output:
+  dir: "outputs/eval"
+  save_responses: true
+  wandb_enabled: false

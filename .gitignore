@@ -1,0 +1,15 @@
+.coverage
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+outputs/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+data/enterprise-attack.json
+data/cyber_prompts.jsonl
